@@ -3,3 +3,4 @@ __pycache__/
 .venv/
 data/test_fields.csv
 data/training_fields.csv
+models/
