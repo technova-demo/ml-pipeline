@@ -12,9 +12,11 @@ TEST_SHARE = 0.2
 
 
 def split_fields(crops: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Set aside the same share of every crop's fields for testing."""
+    """Set aside the same share of every crop's fields for testing, and mix the others."""
     test_fields = crops.groupby(CROP).sample(frac=TEST_SHARE, random_state=0)
-    training_fields = crops.drop(test_fields.index)
+    # Kaggle's file is grouped by crop, and Keras takes the last rows as validation data.
+    # Without mixing, the network would never learn from the last crops.
+    training_fields = crops.drop(test_fields.index).sample(frac=1, random_state=0)
     return training_fields, test_fields
 
 
