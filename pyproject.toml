@@ -6,6 +6,8 @@ package-mode = false
 python = "~3.12"
 dvc = { version = "^3.60", extras = ["ssh"] }
 kagglehub = "^1.0"
+# TensorFlow installs the newest Keras, but Keras 3.16 needs NumPy 2 and TensorFlow 2.17 NumPy 1.
+keras = "<3.16"
 pandas = "^3.0"
 # The farm app runs TensorFlow Lite 2.17, the last version of its Android library. It may not know
 # the operators that a newer TensorFlow writes into an exported network.
